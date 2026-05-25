@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mock Exam 1 - Module 1 and 2 (Sinhala Edition)</title>
+    <style>
+        /* Open eClass / Standard LMS Classic Theme */
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.5;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .exam-container {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+            border: 1px solid #dddddd;
+            background-color: #ffffff;
+        }
+
+        /* Header Area */
+        .header {
+            background-color: #f5f5f5;
+            border-bottom: 1px solid #e3e3e3;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #222222;
+        }
+
+        .timer-badge {
+            background-color: #f2dede;
+            color: #a94442;
+            border: 1px solid #ebccd1;
+            padding: 5px 10px;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background-color: #eeeeee;
+            display: none;
+            border-bottom: 1px solid #dddddd;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: #337ab7;
+            width: 0%;
+        }
+
+        .content-area {
+            padding: 20px;
+        }
+
+        /* View State Management */
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* Alerts & Notices */
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid transparent;
+        }
+
+        /* Red System Notice */
+        .alert-danger {
+            background-color: #f2dede;
+            color: #a94442;
+            border-color: #ebccd1;
+        }
+
+        .alert-info {
+            background-color: #d9edf7;
+            color: #31708f;
+            border-color: #bce8f1;
+        }
+
+        /* Question UI */
+        .question-header {
+            font-size: 0.9rem;
+            color: #777777;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eeeeee;
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .question-text {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333333;
+        }
+
+        /* Form Options */
+        .options-container {
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .option-label {
+            display: block;
+            padding: 10px 15px;
+            border: 1px solid #dddddd;
+            margin-bottom: -1px; /* Overlap borders like a standard list group */
+            cursor: pointer;
+            background-color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .option-label:first-child {
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+        }
+
+        .option-label:last-child {
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
+            margin-bottom: 0;
+        }
+
+        .option-label:hover {
+            background-color: #f9f9f9;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .option-label.selected {
+            background-color: #d9edf7;
+            border-color: #bce8f1;
+            color: #31708f;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Buttons */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eeeeee;
+        }
+
+        button {
+            padding: 8px 16px;
+            border: 1px solid transparent;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        button:disabled {
+            background-color: #eeeeee;
+            color: #999999;
+            border-color: #dddddd;
+            cursor: not-allowed;
+        }
+
+        .btn-primary { 
+            background-color: #337ab7; 
+            color: #ffffff; 
+            border-color: #2e6da4; 
+        }
+        
+        .btn-success { 
+            background-color: #5cb85c; 
+            color: #ffffff; 
+            border-color: #4cae4c; 
+        }
+        
+        .btn-secondary { 
+            background-color: #ffffff; 
+            color: #333333; 
+            border-color: #cccccc; 
+        }
+
+        /* Review / Results Section */
+        .score-box {
+            background-color: #dff0d8;
+            border: 1px solid #d6e9c6;
+            color: #3c763d;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .review-card {
+            border: 1px solid #dddddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #ffffff;
+        }
+
+        .review-card.correct { border-left: 5px solid #5cb85c; }
+        .review-card.incorrect { border-left: 5px solid #d9534f; }
+
+        .logic-box {
+            background-color: #f9f9f9;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            border: 1px solid #eeeeee;
+            color: #555555;
+        }
+
+        .badge {
+            padding: 3px 8px;
+            border-radius: 3px;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .badge.correct { background-color: #5cb85c; }
+        .badge.incorrect { background-color: #d9534f; }
+
+        /* Mobile specific adjustments */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .header { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .controls { flex-direction: column-reverse; gap: 10px; }
+            button { width: 100%; padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="exam-container">
+    <div class="header">
+        <h2>Mock Exam 1: Module 1 & 2</h2>
+        <div id="timer-display" class="timer-badge" style="display: none;">30:00</div>
+    </div>
+    
+    <!-- Top Progress Bar -->
+    <div id="progress-container" class="progress-container">
+        <div id="progress-bar" class="progress-bar"></div>
+    </div>
+
+    <div class="content-area">
+        
+        <!-- SCREEN 1: WELCOME SCREEN -->
+        <div id="welcome-view" class="view-section active">
+            <div class="alert alert-danger">
+                <strong>System Notice:</strong> In the original examination, you are allowed <strong>only 1 attempt</strong>. Once submitted, your score locks permanently.
+            </div>
+            <div class="alert alert-info">
+                <strong>Mock Exam Policy:</strong> This is a sandbox environment. You can attempt this mock exam an unlimited number of times to master the curriculum and timing.
+            </div>
+            <div style="margin: 20px 0; padding: 15px; background-color: #f9f9f9; border: 1px solid #dddddd;">
+                <div style="margin-bottom: 5px;"><strong>Format:</strong> 10 Scenario & Theory Questions (Mock Exam 1)</div>
+                <div><strong>Time Limit:</strong> 30 Minutes</div>
+            </div>
+            <div style="text-align: center;">
+                <button class="btn-primary" style="width: 100%; max-width: 300px;" onclick="startExam()">Start Mock Examination</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: QUESTION UI -->
+        <div id="question-view" class="view-section">
+            <div class="question-header">
+                <span id="q-module">Module 1</span>
+                <span id="q-counter">1 / 10</span>
+            </div>
+            <div id="q-text" class="question-text">Loading question...</div>
+            
+            <div id="q-options" class="options-container">
+                <!-- Options injected dynamically via JavaScript -->
+            </div>
+
+            <div class="controls">
+                <button id="btn-prev" class="btn-secondary" onclick="prevQuestion()">Previous</button>
+                <button id="btn-next" class="btn-primary" onclick="nextQuestion()">Next Question</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: RESULTS SUMMARY -->
+        <div id="result-view" class="view-section">
+            <h3 style="margin-top: 0; color: #3c763d; border-bottom: 1px solid #eeeeee; padding-bottom: 10px;">Exam Completed Successfully</h3>
+            <p style="color: #555555;">Your diagnostic metrics have been calculated and processed.</p>
+            
+            <div class="score-box">
+                <table style="width: 100%; max-width: 300px; margin: 0 auto; text-align: left;">
+                    <tr>
+                        <th style="padding: 5px 0;">Final Score:</th>
+                        <td id="final-score" style="font-weight: bold; font-size: 1.2rem;">0 / 10</td>
+                    </tr>
+                    <tr>
+                        <th style="padding: 5px 0;">Percentage:</th>
+                        <td id="final-percentage" style="font-weight: bold; font-size: 1.2rem;">0%</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px; max-width: 300px; margin: 0 auto;">
+                <button class="btn-primary" onclick="showReview()">Review Answers & Logic</button>
+                <button class="btn-secondary" onclick="location.reload()">Take Exam Again</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: DETAILED REVIEW MATRIX -->
+        <div id="review-view" class="view-section">
+            <h3 style="margin-top: 0; border-bottom: 1px solid #eeeeee; padding-bottom: 10px;">Diagnostic Review Matrix</h3>
+            <div id="review-container" style="margin-top: 20px;">
+                <!-- Review cards injected dynamically via JavaScript -->
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn-primary" style="width: 100%; max-width: 300px;" onclick="location.reload()">Restart Mock Exam</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // --- QUESTION DATABASE (Mock Exam 1 in Sinhala from the PDF) ---
+    const quizData = [
+        {
+            module: "මොඩියුලය 1: ව්‍යාපාර සහ කළමනාකරණ මූලධර්ම",
+            question: "01. ශීඝ්‍රයෙන් වර්ධනය වන ව්‍යවසායයක්, අන්තර්-පුද්ගල හුරු පුරුදුකම මත පදනම්ව පරිපාලනමය කාර්යයන් සිදු කරන සිය ලිහිල්, සබඳතා මත පදනම් වූ ආරම්භක (startup) ප්‍රවේශයෙන් මිදී, වාස්තවික සංවිධාන ව්‍යුහයක් කරා යාමට අපේක්ෂා කරයි. විධායක නායකත්වය විසින් දැඩි ධුරාවලි අණදීමේ දාමයක්, පැහැදිලිව ලිඛිතව දක්වන ලද රීති සහ සම්මත මෙහෙයුම් රෙගුලාසි, විශේෂීකරණය වූ ශ්‍රම විභජනය සහ තහවුරු කරන ලද තාක්ෂණික නිපුණතාවය මත පමණක් පදනම් වූ වෘත්තීය ප්‍රගමනයක් සහිත රාමුවක් දක්වයි. සම්භාව්‍ය කළමනාකරණ න්‍යායට අනුව, මෙම සමාගම ක්‍රියාවට නංවන්නේ කුමන කළමනාකරණ රාමුවද?",
+            options: [
+                "A) හදිසි හෝ අවස්ථානුගත රාමුව (Contingency Framework)",
+                "B) මැක්ස් වෙබර්ගේ නිලධාරිවාදී කළමනාකරණය (Max Weber's Bureaucratic Management)",
+                "C) මානව සබඳතා ව්‍යාපාරය (Human Relations Movement)",
+                "D) මැදිහත් නොවීමේ ව්‍යුහය (Laissez-Faire Architecture)"
+            ],
+            answer: 1, // Index of B
+            logic: "මැක්ස් වෙබර්ගේ නිලධාරිවාදී කළමනාකරණ ආකෘතිය මඟින් සංවිධානයක් පුද්ගලික සබඳතා සහ හුරුපුරුදුකම්වලින් ඔබ්බට ගොස් විධිමත්, තාර්කික සහ වාස්තවික පද්ධතියක් මත ක්‍රියාත්මක විය යුතු ආකාරය පෙන්වා දෙයි. මෙහිදී දැඩි ධුරාවලියක්, ලිඛිත නීති රීති, පැහැදිලි ශ්‍රම විභජනයක් සහ තාක්ෂණික නිපුණතාවය මත පදනම් වූ උසස්වීම් ප්‍රධාන ලක්ෂණ වේ."
+        },
+        {
+            module: "මොඩියුලය 1: ව්‍යාපාර සහ කළමනාකරණ මූලධර්ම",
+            question: "02. තරඟකරුවන් විසින් එක රැයකින් ස්වයංක්‍රීය කෘතිම බුද්ධි (AI) ඇගයීම් මෙවලම් හඳුන්වා දීමත් සමඟ, ඉහළ තාක්ෂණික අධ්‍යාපන සේවා වේදිකාවක් දැඩි පාරිසරික අස්ථාවරත්වයකට මුහුණ දෙයි. සමාගමේ පවතින සංවර්ධන රාමුව සඳහා පුළුල් සන්ධිස්ථාන අනුමැතීන් සහිත වසර දෙකක දැඩි ජීවන චක්‍රයක් අවශ්‍ය වන අතර, එමඟින් ඔවුන්ගේ අවසාන නිෂ්පාදන වෙළඳපොළට පැමිණෙන විට යල් පැන ගිය ඒවා බවට පත් වේ. මෙම ඉහළ අස්ථාවර සහ අපැහැදිලි වෙළඳපල පරිසරය කළමනාකරණය කිරීම සඳහා, වේදිකාවේ නායකත්වය ඔවුන්ගේ රේඛීය ක්‍රියාවලි ආකෘති සම්පූර්ණයෙන්ම බැහැර කර, සෑම සති දෙකකට වරක් පද්ධති වර්ධක ලෙස වෙනස් කරන බහු-කාර්ය සාධන කණ්ඩායම් වෙත යොමු වීමට තීරණය කරයි. මෙම ව්‍යුහාත්මක හැරවුම මගින් වඩාත් හොඳින් නිරූපණය වන්නේ කුමන මෙහෙයුම් සුසමාදර්ශය (operational paradigm) වැලඳ ගැනීමද?",
+            options: [
+                "A) නිලධාරිවාදී ආකෘතිය (Bureaucratic model)",
+                "B) විද්‍යාත්මක කළමනාකරණය (Scientific management)",
+                "C) කඩිසර රාමුව (Agile framework)",
+                "D) උස් ව්‍යුහාත්මක එන්ජිම (Tall structural engine)"
+            ],
+            answer: 2, // Index of C
+            logic: "කඩිසර රාමුව (Agile framework) මඟින් ඉහළ අස්ථාවර සහ නිරන්තරයෙන් වෙනස් වන පරිසරයකට ගැලපෙන පරිදි, නම්‍යශීලීව සහ වේගයෙන් ප්‍රතිචාර දැක්වීමේ හැකියාව ලබා දෙයි. මෙහිදී සාම්ප්‍රදායික රේඛීය ක්‍රියාවලි වෙනුවට ස්වයං-කළමනාකරණය වන බහු-කාර්ය සාධන කණ්ඩායම් (cross-functional teams) හරහා කෙටි කාල පරාසයන් (sprints) තුළ ක්‍රියාකාරී පද්ධති කොටස් (increments) අඛණ්ඩව ලබා දීම සිදු කෙරේ."
+        },
+        {
+            module: "මොඩියුලය 1: ව්‍යාපාර සහ කළමනාකරණ මූලධර්ම",
+            question: "03. කාර්මික පර්යේෂණ කණ්ඩායම් විසින් තමන්ව ඉතා සූක්ෂ්ම ලෙස නිරීක්ෂණය කරන බව එකලස් කිරීමේ රේඛාවේ සේවකයින්ට වැටහෙන විට නිෂ්පාදන වේගය සැලකිය යුතු ලෙස ඉහළ යන බව කර්මාන්තශාලා අධීක්ෂකවරයෙකු නිරීක්ෂණය කරයි. මෙම මනෝවිද්‍යාත්මක බලපෑම කුමක්ද?",
+            options: [
+                "A) ටේලර්වාදී මාරුව (Taylorism shift)",
+                "B) මෙහෙයුම් ලෙවරේප්කරණය (Operating leverage)",
+                "C) හෝතෝන් බලපෑම (Hawthorne effect)",
+                "D) වාස්තවික පෙළගැස්ම (Objective alignment)"
+            ],
+            answer: 2, // Index of C
+            logic: "හෝතෝන් බලපෑම (Hawthorne effect) යෝජනා කරන්නේ සේවකයින් තමන්ව විශේෂ අවධානයකට හෝ නිරීක්ෂණයට ලක්වන බව දැනගත් විට ඔවුන්ගේ හැසිරීම් සහ ඵලදායිතාව ධනාත්මකව වෙනස් කරන බවයි. මෙය මානව සබඳතා ව්‍යාපාරයේ (Human Relations Movement) ප්‍රධාන සොයා ගැනීමක් වන අතර, භෞතික සාධකවලට වඩා මනෝවිද්‍යාත්මක සහ සමාජීය සාධක සේවක අභිප්‍රේරණය කෙරෙහි බලපාන ආකාරය මෙයින් පැහැදිලි වේ."
+        },
+        {
+            module: "මොඩියුලය 1: ව්‍යාපාර සහ කළමනාකරණ මූලධර්ම",
+            question: "04. ඉතා පටු පාලන පරාසයක් (narrow span of control) සහිත සංවිධානයක් විසින් බහු කළමනාකරණ ස්ථර හඳුන්වා දෙනු ලබන අතර, එමඟින් දැඩි සන්නිවේදන ප්‍රමාදයන් සහ ඝර්ෂණ ඇති වේ. මෙම හැඩය විස්තර කරන්නේ කුමන විශේෂිත ව්‍යුහාත්මක වින්‍යාසයකින්ද?",
+            options: [
+                "A) සමතල ව්‍යුහය (Flat structure)",
+                "B) උස් ව්‍යුහය (Tall structure)",
+                "C) අනුකෘති හරය (Matrix core)",
+                "D) දෙමුහුන් ජාලය (Hybrid network)"
+            ],
+            answer: 1, // Index of B
+            logic: "උස් ව්‍යුහයක් (Tall structure) යනු පටු පාලන පරාසයක් සහිත සහ කළමනාකරණ මට්ටම් විශාල සංඛ්‍යාවක් පවතින සංවිධානාත්මක ව්‍යුහයකි. මෙහිදී අධීක්ෂණය සමීපව කළ හැකි වුවද, තොරතුරු ඉහළ පහළ ගමන් කිරීමේදී සිදුවන සන්නිවේදන ප්‍රමාදයන්, විකෘති වීම් සහ පරිපාලනමය පිරිවැය ඉහළ යාම ප්‍රධාන අවාසි වේ."
+        },
+        {
+            module: "මොඩියුලය 1: ව්‍යාපාර සහ කළමනාකරණ මූලධර්ම",
+            question: "05. විධායක නිලධාරිනියක් සිය සතිය ගත කරන්නේ ප්‍රතිපත්ති ලේඛන සත්‍යාපනය කිරීමට, ස්වයංක්‍රීය වැටුප් ලේඛන සැකසුම් පරීක්ෂා කිරීමට සහ නෛතික අනුකූලතා අත්පොත් විගණනය කිරීමටය. සංවිධානාත්මක එන්ජිම තුළ ඇය විසින් ප්‍රධාන වශයෙන් ඉටු කරනු ලබන්නේ කුමන මෙහෙයුම් භූමිකාවක්ද?",
+            options: [
+                "A) කළමනාකරු (Manager)",
+                "B) පරිවර්තනීය නායකයා (Transformational leader)",
+                "C) පරිපාලකයා (Administrator)",
+                "D) කඩිසර පුහුණුකරු (Agile coach)"
+            ],
+            answer: 2, // Index of C
+            logic: "පරිපාලකයා (Administrator) ප්‍රධාන වශයෙන් අවධානය යොමු කරන්නේ පවතින නීති රීති, රෙගුලාසි, අනුකූලතාවන් සහ පද්ධතිවල ක්‍රමානුකූල පැවැත්ම සහතික කිරීම කෙරෙහි මිස පරිවර්තනීය වෙනස්කම් ඇති කිරීම කෙරෙහි නොවේ. ප්‍රතිපත්ති සත්‍යාපනය, වැටුප් ලේඛන පරීක්ෂා කිරීම සහ නීතිමය අනුකූලතා විගණනය කිරීම සම්භාව්‍ය පරිපාලනමය කාර්යයන් වේ."
+        },
+        {
+            module: "මොඩියුලය 2: කළමනාකරුවන් සඳහා මූල්‍ය සාක්ෂරතාවය",
+            question: "06. අලුතින් ආරම්භ කරන ලද භාෂා පුහුණු මධ්‍යස්ථානයක ශිෂ්‍ය ලියාපදිංචිය සියයට හැටක දැවැන්ත වර්ධනයක් පෙන්නුම් කරයි. මෙම සංඛ්‍යාව සුරක්ෂිත කර ගැනීම සඳහා, ආයතනික විකුණුම් කණ්ඩායම විසින් සියලුම අයදුම්කරුවන්ට ඉතා නම්‍යශීලී මාස දොළහක කල්දැමූ ගෙවීම් සැලසුමක් (deferred payment plan) ලබා දෙයි. මධ්‍යස්ථානයේ ආදායම් ප්‍රකාශය (income statement) පෙර නොවූ විරූ ආදායම් වර්ධනයක් සහ ඉහළ කඩදාසි මත ලාභදායීතාවයක් පිළිබිඹු කරයි. කෙසේ වෙතත්, සැබෑ භෞතික මුදල් කැපී පෙනෙන ශිෂ්‍ය හිඟ හිඟයන් තුළ සම්පූර්ණයෙන්ම සිරවී ඇති බැවින්, මෙහෙයුම් අධ්‍යක්ෂවරයාට ගොඩනැගිල්ලේ මාසික වාණිජ කුලිය හෝ උපදේශකයින්ගේ වැටුප් ගෙවීමට නොහැකි වී ඇති අතර, එය බංකොලොත් වීමේ තර්ජනයක් මතු කරයි. මෙම තීරණාත්මක බාධකය මගින් ඉස්මතු වන්නේ කුමන මූලික ව්‍යාපාරික නිරාවරණයද?",
+            options: [
+                "A) ඉහළ මෙහෙයුම් ලෙවරේජ්කරණය (High operating leverage)",
+                "B) ලාභය සහ මුදල් අතර උගුල (Profit vs. cash trap)",
+                "C) වාසිදායක විචල්‍ය ප්‍රතිලාභය (Favorable variance benefit)",
+                "D) ප්‍රාග්ධන වියදම් අත්හිටුවීම (Capital expenditure freeze)"
+            ],
+            answer: 1, // Index of B
+            logic: "ලාභය සහ මුදල් අතර වෙනස (Profit vs. Cash) ව්‍යාපාර මූල්‍යයේ මූලික සංකල්පයකි. උපචිත ගිණුම්කරණය යටතේ විකුණුම් සිදු කළ සැනින් ආදායම සහ ලාභය වාර්තා වුවද (කඩදාසි ලාභය), එම මුදල් සැබවින්ම ලැබෙන තෙක් ආයතනය සතුව ද්‍රවශීලතාවය (මුදල්) නොපවතී. මෙහිදී, සියලුම මුදල් ලැබිය යුතු ගිණුම් (receivables) තුළ සිරවී ඇති බැවින් ආයතනය මෙහෙයුම් පිරිවැය පියවා ගැනීමට නොහැකිව බංකොලොත් වීමේ අවදානමකට මුහුණ දෙයි."
+        },
+        {
+            module: "මොඩියුලය 2: කළමනාකරුවන් සඳහා මූල්‍ය සාක්ෂරතාවය",
+            question: "07. ප්‍රවාහන සැපයුම් ව්‍යවසායයක්, මිල අධික දිගුකාලීන ට්‍රක් රථ බදු දීම් සහ විශාල පරිපාලන වැටුප් හේතුවෙන් දැවැන්ත ස්ථාවර මෙහෙයුම් පිරිවැයක් (fixed operating costs) සහිතව ක්‍රියාත්මක වේ. අනපේක්ෂිත ආර්ථික පසුබෑමකදී පාරිභෝගික වෙළඳපල ඉල්ලුම සියයට පහළොවකින් පහත වැටෙන විට, සමාගමේ මෙහෙයුම් ලාභය සියයට හැත්තෑවකට වඩා කඩා වැටී විශාල මූල්‍ය අර්බුදයක් ඇති කරයි. සමාගමේ ඉහළ ස්ථාවර පිරිවැය ව්‍යුහය, බෙදා හැරීමේ අවශ්‍යතා බාහිරින් ලබා ගන්නා (outsource) කෙට්ටු (lean) තරඟකරුවන්ට සාපේක්ෂව විකුණුම් පරිමාවේ වෙනස්වීම් වලට ඉහළ සංවේදීතාවයක් දක්වන බව කළමනාකාර අධ්‍යක්ෂවරයා තේරුම් ගනී. මෙම ව්‍යුහාත්මක විස්තාරණ නිරාවරණය (structural amplification exposure) මෙහෙයවනු ලබන්නේ කුමන සාධකයක් මගින්ද?",
+            options: [
+                "A) උපස්තම්භන ප්‍රතිපාදන (Accrual allocation)",
+                "B) ද්විත්ව සටහන් අසමමිතිය (Double-entry asymmetry)",
+                "C) ඉහළ මෙහෙයුම් ලෙවරේජ්කරණය (High operating leverage)",
+                "D) අවස්ථා පිරිවැය විචලනය (Opportunity cost variance)"
+            ],
+            answer: 2, // Index of C
+            logic: "ඉහළ මෙහෙයුම් ලෙවරේජ්කරණය (High operating leverage) යනු ව්‍යාපාරයක පිරිවැය ව්‍යුහය තුළ විචල්‍ය පිරිවැයට සාපේක්ෂව ඉහළ ස්ථාවර පිරිවැයක් පැවතීමයි. මෙම තත්ත්වය යටතේ, විකුණුම් පරිමාවේ සිදුවන සුළු වෙනස්වීමක් පවා මෙහෙයුම් ලාභය (operating income) කෙරෙහි දැවැන්ත බලපෑමක් ඇති කරයි. ඉල්ලුම සුළු වශයෙන් පහත වැටෙන විට ලාභය අතිශයින් විශාල ප්‍රතිශතයකින් කඩා වැටෙන්නේ මෙම ස්ථාවර පිරිවැය පියවීමට සිදුවන නිසාය."
+        },
+        {
+            module: "මොඩියුලය 2: කළමනාකරුවන් සඳහා මූල්‍ය සාක්ෂරතාවය",
+            question: "08. සංස්ථාවක් විසින් මුදල් හුවමාරු වන්නේ කවදාද යන්න නොසලකා, වාණිජ ගනුදෙනු සිදුවන අවස්ථාවේදීම සටහන් කරනු ලබන ගිණුම්කරණ ක්‍රමයක් භාවිතා කරයි. මෙම ක්‍රමය කුමක්ද?",
+            options: [
+                "A) මුදල් පදනම (Cash basis)",
+                "B) උපස්තම්භන පදනම / උපචිත පදනම (Accrual basis)",
+                "C) විචල්‍ය ලුහුබැඳීම (Variance tracking)",
+                "D) ශේෂිත ගණනය කිරීම (Residual calculation)"
+            ],
+            answer: 1, // Index of B
+            logic: "උපස්තම්භන / උපචිත පදනම (Accrual basis) යනු මුදල් ලැබීම හෝ ගෙවීම සිදු වන දිනය නොසලකා, ගනුදෙනුව සිදු වූ (ආදායම ඉපැයූ හෝ වියදම දැරූ) කාල පරිච්ඡේදය තුළදීම එය වාර්තා කිරීමේ ගිණුම්කරණ ක්‍රමයයි. මෙය මූල්‍ය ප්‍රකාශන නිවැරදිව ඉදිරිපත් කිරීම සඳහා භාවිත වන වඩාත් පිළිගත් ක්‍රමය වේ."
+        },
+        {
+            module: "මොඩියුලය 2: කළමනාකරුවන් සඳහා මූල්‍ය සාක්ෂරතාවය",
+            question: "09. මෙහෙයුම් කළමනාකරුවෙකු මෘදුකාංග පාඨමාලාවක ඒකක විචල්‍ය පිරිවැය (unit variable cost) එහි සිල්ලර විකුණුම් මිලෙන් අඩු කරයි. කළමනාකරු ගණනය කර ඇති විශේෂිත මූල්‍ය දර්ශකය කුමක්ද?",
+            options: [
+                "A) ශුද්ධ ලාභ ආන්තිකය (Net profit margin)",
+                "B) සමච්ඡේද ලක්ෂ්‍යය (Break-even point)",
+                "C) ඒකක දායකත්ව ආන්තිකය (Unit contribution margin)",
+                "D) මෙහෙයුම් ලෙවරේජ් අනුපාතය (Operating leverage ratio)"
+            ],
+            answer: 2, // Index of C
+            logic: "ඒකක දායකත්ව ආන්තිකය (Unit contribution margin) ගණනය කරනු ලබන්නේ ඒකක විකුණුම් මිලෙන් ඒකක විචල්‍ය පිරිවැය අඩු කිරීමෙනි. මෙම දර්ශකය මඟින් එක් එක් අමතර ඒකකයක් විකිණීම හරහා ව්‍යාපාරයේ ස්ථාවර පිරිවැය පියවා ගැනීමට සහ ලාභය උපයා ගැනීමට දායක වන මුදල නිරූපණය කරයි."
+        },
+        {
+            module: "මොඩියුලය 2: කළමනාකරුවන් සඳහා මූල්‍ය සාක්ෂරතාවය",
+            question: "10. පුහුණු කළමනාකරුවෙකු නිරීක්ෂණය කරන්නේ සැබෑ ගොඩනැගිලි උපයෝගිතා වියදම් රුපියල් හැත්තෑදහසක අයවැය ප්‍රතිපාදනයකට සාපේක්ෂව රුපියල් අනූදහසක් දක්වා ළඟා වී ඇති බවයි. මෙම පිරිවැය අපගමනය (cost deviation) වර්ගීකරණය කරන්නේ කෙසේද?",
+            options: [
+                "A) වාසිදායක විචලනය (Favorable variance)",
+                "B) අවාසිදායක විචලනය (Unfavorable variance)",
+                "C) සමච්ඡේද විචලනය (Break-even variance)",
+                "D) අවස්ථා විචලනය (Opportunity variance)"
+            ],
+            answer: 1, // Index of B
+            logic: "අවාසිදායක විචලනයක් (Unfavorable variance) යනු සැබෑ වියදම අයවැයගත කළ මුදලට වඩා ඉහළ යාම හෝ සැබෑ ආදායම අයවැයගත කළ මුදලට වඩා අඩු වීමයි. මෙහිදී, උපයෝගිතා වියදම් සඳහා අයවැයගත කළ රු. 70,000 ට වඩා සැබවින්ම රු. 90,000 ක් වැය වී ඇති බැවින් එය රු. 20,000 ක අවාසිදායක විචලනයක් ලෙස හැඳින්වේ."
+        }
+    ];
+
+    // --- APPLICATION STATE ---
+    let currentQuestionIndex = 0;
+    let userSelections = new Array(quizData.length).fill(null);
+    let timeRemaining = 30 * 60; // 30 minutes in seconds
+    let timerInterval = null;
+
+    // --- CORE LOGIC ---
+
+    function switchView(viewId) {
+        document.querySelectorAll('.view-section').forEach(el => {
+            el.classList.remove('active');
+        });
+        document.getElementById(viewId).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function startExam() {
+        switchView('question-view');
+        
+        // Setup Header UI
+        document.getElementById('timer-display').style.display = 'block';
+        document.getElementById('progress-container').style.display = 'block';
+        
+        // Start Countdown
+        timerInterval = setInterval(() => {
+            timeRemaining--;
+            updateTimerDisplay();
+            
+            if(timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                submitExam();
+            }
+        }, 1000);
+
+        renderQuestion();
+    }
+
+    function updateTimerDisplay() {
+        let m = Math.floor(timeRemaining / 60);
+        let s = timeRemaining % 60;
+        document.getElementById('timer-display').textContent = 
+            (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function updateProgress() {
+        const progressPercent = ((currentQuestionIndex) / quizData.length) * 100;
+        document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+        document.getElementById('q-counter').textContent = `${currentQuestionIndex + 1} / ${quizData.length}`;
+    }
+
+    function renderQuestion() {
+        const qData = quizData[currentQuestionIndex];
+        
+        document.getElementById('q-module').textContent = qData.module;
+        document.getElementById('q-text').textContent = qData.question;
+        updateProgress();
+
+        const optionsContainer = document.getElementById('q-options');
+        optionsContainer.innerHTML = ''; 
+
+        qData.options.forEach((optText, index) => {
+            const label = document.createElement('label');
+            label.className = 'option-label';
+            if (userSelections[currentQuestionIndex] === index) {
+                label.classList.add('selected');
+            }
+
+            const input = document.createElement('input');
+            input.type = 'radio';
+            input.name = 'exam-option';
+            input.value = index;
+            if (userSelections[currentQuestionIndex] === index) input.checked = true;
+            
+            // Click Handler
+            input.onchange = () => {
+                userSelections[currentQuestionIndex] = index;
+                renderQuestion(); // Re-render to highlight selected option
+            };
+
+            const textSpan = document.createElement('span');
+            textSpan.textContent = optText;
+
+            label.appendChild(input);
+            label.appendChild(textSpan);
+            optionsContainer.appendChild(label);
+        });
+
+        // Toggle button states
+        document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
+        
+        const nextBtn = document.getElementById('btn-next');
+        if (currentQuestionIndex === quizData.length - 1) {
+            nextBtn.textContent = 'Submit Exam';
+            nextBtn.className = 'btn-success';
+            nextBtn.onclick = submitExam;
+        } else {
+            nextBtn.textContent = 'Next Question';
+            nextBtn.className = 'btn-primary';
+            nextBtn.onclick = nextQuestion;
+        }
+    }
+
+    function nextQuestion() {
+        if (currentQuestionIndex < quizData.length - 1) {
+            currentQuestionIndex++;
+            renderQuestion();
+            window.scrollTo(0, 0);
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            renderQuestion();
+            window.scrollTo(0, 0);
+        }
+    }
+
+    function submitExam() {
+        clearInterval(timerInterval);
+        document.getElementById('timer-display').style.display = 'none';
+        document.getElementById('progress-container').style.display = 'none';
+
+        // Tally Score
+        let score = 0;
+        userSelections.forEach((selection, index) => {
+            if (selection === quizData[index].answer) {
+                score++;
+            }
+        });
+
+        // Update Results UI
+        document.getElementById('final-score').textContent = `${score} / ${quizData.length}`;
+        document.getElementById('final-percentage').textContent = `${Math.round((score / quizData.length) * 100)}%`;
+        
+        switchView('result-view');
+    }
+
+    function showReview() {
+        const container = document.getElementById('review-container');
+        container.innerHTML = '';
+
+        quizData.forEach((qData, index) => {
+            const userAnsIdx = userSelections[index];
+            const isCorrect = userAnsIdx === qData.answer;
+            const isUnanswered = userAnsIdx === null;
+
+            const card = document.createElement('div');
+            card.className = `review-card ${isCorrect ? 'correct' : 'incorrect'}`;
+
+            const badge = document.createElement('span');
+            badge.className = `badge ${isCorrect ? 'correct' : 'incorrect'}`;
+            badge.textContent = isCorrect ? '✓ Correct' : (isUnanswered ? '⚠ Unanswered' : '✗ Incorrect');
+
+            const qTitle = document.createElement('div');
+            qTitle.style.fontWeight = 'bold';
+            qTitle.style.marginBottom = '10px';
+            qTitle.textContent = qData.question;
+
+            const ansInfo = document.createElement('div');
+            ansInfo.style.fontSize = '0.95rem';
+            
+            const userSelectedText = isUnanswered ? 'None selected' : qData.options[userAnsIdx];
+            ansInfo.innerHTML = `
+                <div style="margin-bottom: 5px;"><strong>Your Answer:</strong> <span style="color: ${isCorrect ? '#3c763d' : '#a94442'};">${userSelectedText}</span></div>
+                ${!isCorrect ? `<div><strong>Target Answer:</strong> <span style="color: #3c763d;">${qData.options[qData.answer]}</span></div>` : ''}
+            `;
+
+            const logicBox = document.createElement('div');
+            logicBox.className = 'logic-box';
+            logicBox.innerHTML = `<strong>Strategic Corporate Logic:</strong><br>${qData.logic}`;
+
+            card.appendChild(badge);
+            card.appendChild(qTitle);
+            card.appendChild(ansInfo);
+            card.appendChild(logicBox);
+
+            container.appendChild(card);
+        });
+
+        switchView('review-view');
+    }
+</script>
+</body>
+</html>
